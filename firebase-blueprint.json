@@ -1,0 +1,207 @@
+{
+  "entities": {
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "Dados cadastrais e técnicos dos cavalos mecânicos da frota",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "plate": { "type": "string" },
+        "fleetNumber": { "type": "string" },
+        "modelId": { "type": "string" },
+        "modelName": { "type": "string" },
+        "brand": { "type": "string" },
+        "year": { "type": "number" },
+        "currentOdometer": { "type": "number" },
+        "status": { "type": "string" },
+        "tankCapacity": { "type": "number" },
+        "arlaTankCapacity": { "type": "number" },
+        "hasTelemetry": { "type": "boolean" },
+        "telemetryProvider": { "type": "string" },
+        "telemetryDeviceId": { "type": "string" },
+        "lastMaintenanceDate": { "type": "string" },
+        "targetEmptyKmPerLiter": { "type": "number" },
+        "targetLoadedKmPerLiter": { "type": "number" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "plate", "modelName", "status"]
+    },
+    "Driver": {
+      "title": "Driver",
+      "description": "Motoristas e condutores da frota",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "cpf": { "type": "string" },
+        "cnh": { "type": "string" },
+        "category": { "type": "string" },
+        "currentVehicleId": { "type": "string" },
+        "status": { "type": "string" },
+        "score": { "type": "number" },
+        "totalTrips": { "type": "number" },
+        "totalKm": { "type": "number" },
+        "averageKmPerLiter": { "type": "number" },
+        "rankingPosition": { "type": "number" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "name", "cpf", "status"]
+    },
+    "VehicleModel": {
+      "title": "VehicleModel",
+      "description": "Modelos de veículos e parâmetros de metas de consumo por região",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "brand": { "type": "string" },
+        "configuration": { "type": "string" },
+        "fuelType": { "type": "string" },
+        "metaVazio100": { "type": "number" },
+        "metaCarregado100": { "type": "number" },
+        "metaVazio95": { "type": "number" },
+        "metaCarregado95": { "type": "number" },
+        "consumptionArlaRatio": { "type": "number" },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "name", "brand"]
+    },
+    "Trip": {
+      "title": "Trip",
+      "description": "Viagens e trechos rodoviários auditados",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "tripNumber": { "type": "string" },
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "vehicleId": { "type": "string" },
+        "vehiclePlate": { "type": "string" },
+        "originCity": { "type": "string" },
+        "originState": { "type": "string" },
+        "destinationCity": { "type": "string" },
+        "destinationState": { "type": "string" },
+        "status": { "type": "string" },
+        "totalKm": { "type": "number" },
+        "kmEmpty": { "type": "number" },
+        "kmLoaded": { "type": "number" },
+        "dieselConsumedLiters": { "type": "number" },
+        "actualKmPerLiter": { "type": "number" },
+        "targetKmPerLiter": { "type": "number" },
+        "deviationPercentage": { "type": "number" },
+        "efficiencyClassification": { "type": "string" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" }
+      },
+      "required": ["id", "vehiclePlate", "driverName", "status"]
+    },
+    "RouteGeofence": {
+      "title": "RouteGeofence",
+      "description": "Geo-cercas e perímetros de terminais para gatilho automático de retorno vazio",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "routeName": { "type": "string" },
+        "originCity": { "type": "string" },
+        "originState": { "type": "string" },
+        "destinationCity": { "type": "string" },
+        "destinationState": { "type": "string" },
+        "targetTerminalName": { "type": "string" },
+        "centerLatitude": { "type": "number" },
+        "centerLongitude": { "type": "number" },
+        "radiusMeters": { "type": "number" },
+        "minStayMinutesForDischarge": { "type": "number" },
+        "autoTriggerEmptyReturn": { "type": "boolean" },
+        "speedThresholdKmH": { "type": "number" },
+        "requireCteCheck": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "name", "routeName", "radiusMeters", "active"]
+    },
+    "AuditRecord": {
+      "title": "AuditRecord",
+      "description": "Registros de anomalias e auditorias operacionais da frota",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "tripId": { "type": "string" },
+        "vehiclePlate": { "type": "string" },
+        "driverName": { "type": "string" },
+        "type": { "type": "string" },
+        "severity": { "type": "string" },
+        "description": { "type": "string" },
+        "financialImpact": { "type": "number" },
+        "timestamp": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "type", "severity", "description"]
+    },
+    "FuelingRecord": {
+      "title": "FuelingRecord",
+      "description": "Registros de abastecimento e custos de combustível importados do Sankhya (TGFABAS)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "sankhyaNroUnico": { "type": "number" },
+        "vehiclePlate": { "type": "string" },
+        "fleetNumber": { "type": "string" },
+        "vehicleModelName": { "type": "string" },
+        "driverName": { "type": "string" },
+        "dateTime": { "type": "string" },
+        "fuelType": { "type": "string" },
+        "liters": { "type": "number" },
+        "unitPrice": { "type": "number" },
+        "totalValue": { "type": "number" },
+        "odometer": { "type": "number" },
+        "gasStationName": { "type": "string" },
+        "gasStationCnpj": { "type": "string" },
+        "gasStationCity": { "type": "string" },
+        "gasStationState": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "tripCode": { "type": "string" },
+        "status": { "type": "string" },
+        "sankhyaTable": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "vehiclePlate", "dateTime", "liters", "unitPrice", "totalValue", "odometer"]
+    }
+  },
+  "firestore": {
+    "/fuelings/{fuelingId}": {
+      "schema": "FuelingRecord",
+      "description": "Abastecimentos de diesel e Arla importados do ERP Sankhya com valores de combustível"
+    },
+    "/vehicles/{vehicleId}": {
+      "schema": "Vehicle",
+      "description": "Cavalos mecânicos e caminhões da frota"
+    },
+    "/drivers/{driverId}": {
+      "schema": "Driver",
+      "description": "Motoristas cadastrados"
+    },
+    "/models/{modelId}": {
+      "schema": "VehicleModel",
+      "description": "Modelos de caminhões com metas técnicas calibradas"
+    },
+    "/trips/{tripId}": {
+      "schema": "Trip",
+      "description": "Viagens carregadas e trechos vazios monitorados"
+    },
+    "/geofences/{geofenceId}": {
+      "schema": "RouteGeofence",
+      "description": "Cercas eletrônicas para disparo automático de retorno vazio"
+    },
+    "/auditLogs/{logId}": {
+      "schema": "AuditRecord",
+      "description": "Logs de auditoria e desvios de consumo da frota"
+    },
+    "/settings/{settingId}": {
+      "schema": "object",
+      "description": "Configurações de integração e sistema"
+    }
+  }
+}

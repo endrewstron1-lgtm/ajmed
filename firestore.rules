@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Regras para gestão de frotas, viagens, auditoria e abastecimentos Sankhya
+    match /vehicles/{vehicleId} {
+      allow read, write: if true;
+    }
+    match /drivers/{driverId} {
+      allow read, write: if true;
+    }
+    match /models/{modelId} {
+      allow read, write: if true;
+    }
+    match /trips/{tripId} {
+      allow read, write: if true;
+    }
+    match /fuelings/{fuelingId} {
+      allow read, write: if true;
+    }
+    match /geofences/{geofenceId} {
+      allow read, write: if true;
+    }
+    match /auditLogs/{logId} {
+      allow read, write: if true;
+    }
+    match /settings/{settingId} {
+      allow read, write: if true;
+    }
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
+

@@ -1,0 +1,7 @@
+{
+  "name": "AJ - MÉDIA",
+  "description": "Sistema de controle de médias de consumo, eficiência operacional carregado/vazio e gestão de frotas da transportadora.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
